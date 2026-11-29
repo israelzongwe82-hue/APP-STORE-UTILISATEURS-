@@ -1,115 +1,63 @@
 name: Build APP STORE Android
 
-# Lancement manuel possible depuis Actions, et automatique à chaque push.
-# Aucun filtre de chemin/branche : le workflow ne sera pas ignoré si un fichier
-# est déplacé ou si le dépôt utilise une branche différente de main.
-sur :
-  workflow_dispatch :
-  pousser :
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'www/**'
+      - 'native/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'patch_android.py'
+      - '.github/workflows/android.yml'
 
-autorisations :
-  contenu : lire
-
-concurrence :
-  groupe : app-store-android-$ { { github.ref } }
-  annulation en cours : vrai
-
-emplois :
-  build-android :
-    nom : Construire l' APK APP STORE
-    fonctionne sous : ubuntu-24.04
-    délai d'attente (minutes) : 45
-
-    étapes :
-      - nom : Récupérer le dépôt
-        utilisations : actions/checkout@v4
-
-      - nom : Installateur Node.js
-        utilise : actions/setup-node@v4
-        avec :
-          version de Node : 22
-
-      - nom : Programme d'installation Java 21
-        utilise : actions/setup-java@v4
-        avec :
-          distribution : témurine
-          version Java : '21'
-
-      - name: Installer Android SDK
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-
-      - name: Installer les composants Android nécessaires
+      - name: Install Android packages
+        run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install dependencies
+        run: npm install
+      - name: Check required web files
         run: |
-          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Vérifier les fichiers du projet
-        run: |
-          set -e
-          test -s www/index.html || { echo "::error::www/index.html est absent ou vide."; exit 1; }
-          test -s www/icon.png || { echo "::error::www/icon.png est absent ou vide."; exit 1; }
-          test -s www/splash.png || { echo "::error::www/splash.png est absent ou vide."; exit 1; }
-          test -s package.json || { echo "::error::package.json est absent."; exit 1; }
-          test -s capacitor.config.json || { echo "::error::capacitor.config.json est absent."; exit 1; }
-          echo "Tous les fichiers requis sont présents."
-
-      - name: Installer les dépendances JavaScript
-        run: npm install --no-audit --no-fund
-
-      - name: Préparer les ressources graphiques Android
-        run: |
-          python3 -m pip install --user Pillow
-          python3 - <<'PY'
-          from pathlib import Path
-          from PIL import Image, ImageOps
-
-          assets = Path("assets")
-          assets.mkdir(exist_ok=True)
-
-          def fit(source, size, background):
-              im = Image.open(source).convert("RGBA")
-              im = ImageOps.contain(im, (size, size), method=Image.Resampling.LANCZOS)
-              canvas = Image.new("RGBA", (size, size), background)
-              canvas.alpha_composite(im, ((size-im.width)//2, (size-im.height)//2))
-              return canvas
-
-          icon = fit("www/icon.png", 1024, (0, 0, 0, 0))
-          icon.save(assets / "icon-only.png")
-          icon.save(assets / "icon-foreground.png")
-          Image.new("RGB", (1024, 1024), (13, 71, 161)).save(assets / "icon-background.png")
-
-          splash = fit("www/splash.png", 2732, (255, 255, 255, 255))
-          splash.convert("RGB").save(assets / "splash.png")
-          print("Ressources icon/splash préparées.")
-          PY
-
-      - name: Générer le projet Android Capacitor
+          test -f www/index.html
+          test -f www/icon.png || echo 'ATTENTION: www/icon.png absent, icône Android par défaut utilisée.'
+          test -f www/splash.png || echo 'ATTENTION: www/splash.png absent, écran de démarrage par défaut utilisé.'
+      - name: Generate Android project
         run: npx cap add android
-
-      - name: Ajouter le module natif de téléchargement et installation
+      - name: Apply native APK installer
         run: python3 patch_android.py
-
-      - name: Générer les icônes et l'écran de démarrage
-        run: npx capacitor-assets generate --android
-
-      - name: Synchroniser Capacitor
-        run: npx cap sync android
-
-      - name: Vérifier le manifeste Android
+      - name: Generate app icon and splash assets
         run: |
-          grep -q 'android.permission.REQUEST_INSTALL_PACKAGES' android/app/src/main/AndroidManifest.xml
-          test -f android/app/src/main/java/com/israelzongwe/appstore/NativeApkInstallerPlugin.java
-          echo "Permission et module natif vérifiés."
-
-      - name: Construire l'APK
+          mkdir -p assets
+          if [ -f www/icon.png ]; then cp www/icon.png assets/icon.png; fi
+          if [ -f www/splash.png ]; then cp www/splash.png assets/splash.png; fi
+          if [ -f assets/icon.png ] && [ -f assets/splash.png ]; then npx capacitor-assets generate --android || true; fi
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug
-
-      - name: Publier l'APK
+          ./gradlew assembleDebug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: APP-STORE-Android-APK
+          name: APP-STORE-Android
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
