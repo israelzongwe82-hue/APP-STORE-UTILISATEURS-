@@ -1,16 +1,79 @@
-name: Build APP STORE Android
+sename: Build APP STORE Android
+name: Créer une boutique d'applications Android
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'www/**'
-      - 'native/**'
-      - 'package.json'
-      - 'capacitor.config.json'
-      - 'patch_android.py'
-      - '.github/workflows/android.yml'
 
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Télécharger le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Vérifier les fichiers
+        run: |
+          test -f www/index.html
+          test -f www/icon.png
+          test -f www/splash.png
+          test -f package.json
+          test -f capacitor.config.json
+          test -f patch_android.py
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Préparer les images Android
+        run: |
+          mkdir -p assets
+          cp www/icon.png assets/icon-only.png
+          cp www/icon.png assets/icon-foreground.png
+          cp www/icon.png assets/icon-background.png
+          cp www/splash.png assets/splash.png
+
+      - name: Créer le projet Android
+        run: npx cap add android
+
+      - name: Intégrer le plugin natif
+        run: python3 patch_android.py
+
+      - name: Générer les ressources Android
+        run: npx capacitor-assets generate --android
+
+      - name: Synchroniser Android
+        run: npx cap sync android
+
+      - name: Compiler APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Publier APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: APP-STORE-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 jobs:
   build:
     runs-on: ubuntu-latest
