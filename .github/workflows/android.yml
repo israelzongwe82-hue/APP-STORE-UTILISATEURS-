@@ -1,4 +1,3 @@
-sename: Build APP STORE Android
 name: Créer une boutique d'applications Android
 
 on:
@@ -39,6 +38,7 @@ jobs:
           test -f package.json
           test -f capacitor.config.json
           test -f patch_android.py
+          test -f native/android/NativeApkInstallerPlugin.java
 
       - name: Installer les dépendances
         run: npm install --no-audit --no-fund
@@ -74,53 +74,3 @@ jobs:
         with:
           name: APP-STORE-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-      - name: Install Android packages
-        run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
-      - name: Install dependencies
-        run: npm install
-      - name: Check required web files
-        run: |
-          test -f www/index.html
-          test -f www/icon.png || echo 'ATTENTION: www/icon.png absent, icône Android par défaut utilisée.'
-          test -f www/splash.png || echo 'ATTENTION: www/splash.png absent, écran de démarrage par défaut utilisé.'
-      - name: Generate Android project
-        run: npx cap add android
-      - name: Apply native APK installer
-        run: python3 patch_android.py
-      - name: Generate app icon and splash assets
-        run: |
-          mkdir -p assets
-          if [ -f www/icon.png ]; then cp www/icon.png assets/icon.png; fi
-          if [ -f www/splash.png ]; then cp www/splash.png assets/splash.png; fi
-          if [ -f assets/icon.png ] && [ -f assets/splash.png ]; then npx capacitor-assets generate --android || true; fi
-      - name: Sync Capacitor
-        run: npx cap sync android
-      - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: APP-STORE-Android
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
