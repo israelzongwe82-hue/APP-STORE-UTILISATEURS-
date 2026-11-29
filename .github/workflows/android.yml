@@ -3,37 +3,37 @@ name: Build APP STORE Android
 # Lancement manuel possible depuis Actions, et automatique à chaque push.
 # Aucun filtre de chemin/branche : le workflow ne sera pas ignoré si un fichier
 # est déplacé ou si le dépôt utilise une branche différente de main.
-on:
-  workflow_dispatch:
-  push:
+sur :
+  workflow_dispatch :
+  pousser :
 
-permissions:
-  contents: read
+autorisations :
+  contenu : lire
 
-concurrency:
-  group: app-store-android-${{ github.ref }}
-  cancel-in-progress: true
+concurrence :
+  groupe : app-store-android-$ { { github.ref } }
+  annulation en cours : vrai
 
-jobs:
-  build-android:
-    name: Construire l'APK APP STORE
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
+emplois :
+  build-android :
+    nom : Construire l' APK APP STORE
+    fonctionne sous : ubuntu-24.04
+    délai d'attente (minutes) : 45
 
-    steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+    étapes :
+      - nom : Récupérer le dépôt
+        utilisations : actions/checkout@v4
 
-      - name: Installer Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - nom : Installateur Node.js
+        utilise : actions/setup-node@v4
+        avec :
+          version de Node : 22
 
-      - name: Installer Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
+      - nom : Programme d'installation Java 21
+        utilise : actions/setup-java@v4
+        avec :
+          distribution : témurine
+          version Java : '21'
 
       - name: Installer Android SDK
         uses: android-actions/setup-android@v4
