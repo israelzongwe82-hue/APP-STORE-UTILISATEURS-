@@ -74,6 +74,30 @@ public class NativeApkInstallerPlugin extends Plugin {
         } finally { cursor.close(); }
     }
 
+
+    @PluginMethod
+    public void getInstalledAppInfo(PluginCall call) {
+        String packageName = call.getString("packageName");
+        if (packageName == null || packageName.trim().isEmpty()) { call.reject("Nom de package manquant."); return; }
+        try {
+            android.content.pm.PackageInfo info;
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                info = getContext().getPackageManager().getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0));
+            } else {
+                info = getContext().getPackageManager().getPackageInfo(packageName, 0);
+            }
+            long versionCode = android.os.Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
+            JSObject result = new JSObject();
+            result.put("installed", true);
+            result.put("packageName", packageName);
+            result.put("versionCode", versionCode);
+            result.put("versionName", info.versionName == null ? "" : info.versionName);
+            call.resolve(result);
+        } catch (PackageManager.NameNotFoundException e) {
+            JSObject result = new JSObject(); result.put("installed", false); result.put("packageName", packageName); call.resolve(result);
+        } catch (Exception e) { call.reject("Impossible de vérifier l’application installée : " + e.getMessage()); }
+    }
+
     @PluginMethod
     public void installApk(PluginCall call) {
         long id = call.getLong("downloadId", -1L);
