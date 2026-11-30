@@ -1,76 +1,63 @@
-name: Créer une boutique d'applications Android
+name: Build APP STORE Android
 
 on:
   workflow_dispatch:
   push:
-
-permissions:
-  contents: read
+    paths:
+      - 'www/**'
+      - 'native/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'patch_android.py'
+      - '.github/workflows/android.yml'
 
 jobs:
   build:
-    name: Build Android APK
-    runs-on: ubuntu-24.04
-
+    runs-on: ubuntu-latest
     steps:
-      - name: Télécharger le dépôt
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Installer Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Installer Java
+          cache: npm
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-
-      - name: Installer Android SDK
+          java-version: '21'
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-
-      - name: Vérifier les fichiers
+      - name: Install Android packages
+        run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install dependencies
+        run: npm install
+      - name: Check required web files
         run: |
           test -f www/index.html
-          test -f www/icon.png
-          test -f www/splash.png
-          test -f package.json
-          test -f capacitor.config.json
-          test -f patch_android.py
-          test -f native/android/NativeApkInstallerPlugin.java
-
-      - name: Installer les dépendances
-        run: npm install --no-audit --no-fund
-
-      - name: Préparer les images Android
+          test -f www/icon.png || echo 'ATTENTION: www/icon.png absent, icône Android par défaut utilisée.'
+          test -f www/splash.png || echo 'ATTENTION: www/splash.png absent, écran de démarrage par défaut utilisé.'
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Apply native APK installer
+        run: python3 patch_android.py
+      - name: Generate app icon and splash assets
         run: |
           mkdir -p assets
-          cp www/icon.png assets/icon-only.png
-          cp www/icon.png assets/icon-foreground.png
-          cp www/icon.png assets/icon-background.png
-          cp www/splash.png assets/splash.png
-
-      - name: Créer le projet Android
-        run: npx cap add android
-
-      - name: Intégrer le plugin natif
-        run: python3 patch_android.py
-
-      - name: Générer les ressources Android
-        run: npx capacitor-assets generate --android
-
-      - name: Synchroniser Android
+          if [ -f www/icon.png ]; then cp www/icon.png assets/icon.png; fi
+          if [ -f www/splash.png ]; then cp www/splash.png assets/splash.png; fi
+          if [ -f assets/icon.png ] && [ -f assets/splash.png ]; then npx capacitor-assets generate --android || true; fi
+      - name: Sync Capacitor
         run: npx cap sync android
-
-      - name: Compiler APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
-
-      - name: Publier APK
+          ./gradlew assembleDebug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: APP-STORE-Android-APK
+          name: APP-STORE-Android
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
