@@ -15,9 +15,19 @@ if 'NativeApkInstallerPlugin' not in s:
 manifest = root / 'android/app/src/main/AndroidManifest.xml'
 m = manifest.read_text()
 permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
-if permission not in m:
-    m = m.replace('<manifest ', '<manifest ', 1)
-    pos = m.find('>') + 1
-    m = m[:pos] + '\n    ' + permission + m[pos:]
+query_permission = '<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />'
+if permission not in m or query_permission not in m:
+    additions = ''
+    if permission not in m:
+        additions += '\n    ' + permission
+    if query_permission not in m:
+        additions += '\n    ' + query_permission
+
+    # Insérer les permissions dans la balise racine <manifest>.
+    match = re.search(r'<manifest\\b[^>]*>', m, flags=re.DOTALL)
+    if not match:
+        raise SystemExit('Balise <manifest> introuvable dans AndroidManifest.xml.')
+    pos = match.end()
+    m = m[:pos] + additions + m[pos:]
     manifest.write_text(m)
 print('Plugin natif enregistré et permission d’installation ajoutée.')

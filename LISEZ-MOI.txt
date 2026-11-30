@@ -1,34 +1,32 @@
-APP STORE — PROJET ANDROID CORRIGÉ
+APP STORE — VERSION ANDROID NATIF
 
-STRUCTURE À LA RACINE DU DÉPÔT GITHUB
-- .github/workflows/android.yml
-- www/index.html
-- www/icon.png
-- www/splash.png
-- package.json
-- capacitor.config.json
-- patch_android.py
-- native/android/NativeApkInstallerPlugin.java
+CONTENU
+- www/index.html : version HTML modifiée. Dans le dépôt GitHub, gardez également www/icon.png et www/splash.png (vos images existantes).
+- package.json et capacitor.config.json : configuration Capacitor.
+- native/android/NativeApkInstallerPlugin.java : module Android natif de téléchargement/installation.
+- patch_android.py : ajoute le module natif et la permission Android au projet généré.
+- .github/workflows/android.yml : construit l'APK via GitHub Actions.
+
+INSTALLATION DANS LE DÉPÔT GITHUB
+1. Téléversez le contenu du ZIP à la racine du dépôt de l'application APP STORE (ne placez pas le dossier APP_STORE_ANDROID lui-même dans un sous-dossier).
+2. Vérifiez que les trois fichiers web sont dans www/ : index.html, icon.png, splash.png.
+3. Faites Commit changes puis ouvrez GitHub > Actions.
+4. Attendez la fin du workflow « Build APP STORE Android ».
+5. Ouvrez le résultat du workflow et téléchargez l'artefact APP-STORE-Android. Il contient app-debug.apk.
+
+TÉLÉCHARGEMENT ET INSTALLATION
+- Dans l'application Android, le téléchargement est effectué par le service DownloadManager d'Android, dans le dossier public Téléchargements du téléphone.
+- La progression affichée provient des octets réellement téléchargés par Android.
+- À la fin, APP STORE ouvre le mécanisme officiel d'installation Android.
+- Android peut demander d'autoriser « Installer des applications inconnues » pour APP STORE. L'utilisateur doit activer lui-même cette autorisation dans les paramètres Android.
+- Android affiche toujours sa confirmation finale d'installation. L'application ne contourne pas ces protections.
+- Le téléchargement natif fonctionne dans l'APK construit. En ouvrant le HTML seul dans un navigateur, le téléchargement reste le mécanisme web du navigateur.
+
+LANGUES
+Le sélecteur FR/EN est mémorisé et traduit les textes de l'interface connus. Les noms, descriptions et commentaires soumis par les développeurs/utilisateurs restent dans leur langue d'origine.
+
+IDENTIFIANT ANDROID
+com.israelzongwe.appstore
 
 IMPORTANT
-Le ZIP est organisé directement avec les dossiers du projet. Extrayez son CONTENU à la racine du dépôt APP STORE, sans créer un sous-dossier APP_STORE_ANDROID dans GitHub. Acceptez le remplacement de l'ancien .github/workflows/android.yml.
-
-CORRECTIONS DU WORKFLOW
-- Déclenchement manuel et à chaque push, sans filtre de branche ou de chemins.
-- Suppression du cache npm qui pouvait échouer en l'absence de package-lock.json.
-- Vérification stricte des trois fichiers web requis.
-- Préparation correcte des fichiers sources attendus par capacitor-assets.
-- Suppression de `|| true` qui masquait les erreurs de génération des icônes.
-- Vérification du module natif et de la permission Android avant compilation.
-- Publication de l'APK debug dans les Artifacts.
-
-APRÈS LE TÉLÉVERSEMENT
-1. Faites un commit sur GitHub.
-2. Ouvrez l'onglet Actions.
-3. Sélectionnez « Build APP STORE Android » puis « Run workflow » si aucun lancement automatique n'apparaît.
-4. Une fois terminé avec succès, ouvrez le run et téléchargez « APP-STORE-Android-APK ».
-
-INSTALLATION APK
-L'APK généré est une version debug. Android demandera une confirmation avant l'installation. APP STORE ne contourne pas les protections Android.
-
-Si la compilation échoue encore, ouvrez le run dans Actions et envoyez la capture de la première ligne rouge ainsi que quelques lignes qui suivent.
+Le workflow produit un APK de test (debug). Ce n'est pas encore un APK signé pour publication officielle. Les fichiers icon.png et splash.png doivent être présents dans www/ pour générer les ressources graphiques Android personnalisées.
