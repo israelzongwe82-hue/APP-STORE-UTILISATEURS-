@@ -1,6 +1,6 @@
 {
-  "appId": "com.israelzongwe.appstoreadmins",
-  "appName": "APP STORE Administrateurs",
+  "appId": "com.israelzongwe.appstore",
+  "appName": "APP STORE",
   "webDir": "www",
   "bundledWebRuntime": false,
   "android": {

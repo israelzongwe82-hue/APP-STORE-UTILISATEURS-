@@ -4,34 +4,54 @@ import shutil
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).parent
-package_path = Path("com/israelzongwe/appstoreadmins")
-java_root = root / "android/app/src/main/java" / package_path
+java_root = root / "android/app/src/main/java/com/israelzongwe/appstore"
 java_root.mkdir(parents=True, exist_ok=True)
-shutil.copy2(root / "native/android/NativeApkInstallerPlugin.java", java_root / "NativeApkInstallerPlugin.java")
+
+plugin_source = root / "native/android/NativeApkInstallerPlugin.java"
+if not plugin_source.is_file():
+    raise SystemExit("Plugin natif absent : native/android/NativeApkInstallerPlugin.java")
+shutil.copy2(plugin_source, java_root / "NativeApkInstallerPlugin.java")
+
 main = java_root / "MainActivity.java"
-if not main.exists():
-    raise SystemExit("MainActivity.java introuvable : vérifiez capacitor.config.json.")
+if not main.is_file():
+    raise SystemExit("MainActivity.java introuvable. Vérifiez appId dans capacitor.config.json.")
 source = main.read_text(encoding="utf-8")
-if "NativeApkInstallerPlugin" not in source:
+import_line = "import com.israelzongwe.appstore.NativeApkInstallerPlugin;"
+if import_line not in source:
     source = source.replace(
         "import com.getcapacitor.BridgeActivity;",
-        "import com.getcapacitor.BridgeActivity;\nimport com.israelzongwe.appstoreadmins.NativeApkInstallerPlugin;"
+        "import com.getcapacitor.BridgeActivity;\n" + import_line,
+        1,
     )
-    source, count = re.subn(
-        r"(public class MainActivity extends BridgeActivity\s*\{)",
-        r"\1\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(NativeApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
-        source, count=1
-    )
-    if count != 1:
-        raise SystemExit("Impossible d'enregistrer NativeApkInstallerPlugin dans MainActivity.java.")
-    main.write_text(source, encoding="utf-8")
+if "registerPlugin(NativeApkInstallerPlugin.class)" not in source:
+    class_match = re.search(r"public\s+class\s+MainActivity\s+extends\s+BridgeActivity\s*\{", source)
+    if not class_match:
+        raise SystemExit("Déclaration MainActivity non reconnue ; plugin non enregistré.")
+    insertion = "\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(NativeApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }\n"
+    pos = class_match.end()
+    source = source[:pos] + insertion + source[pos:]
+main.write_text(source, encoding="utf-8")
+
 manifest = root / "android/app/src/main/AndroidManifest.xml"
+if not manifest.is_file():
+    raise SystemExit("AndroidManifest.xml introuvable.")
 xml = manifest.read_text(encoding="utf-8")
-permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
-if permission not in xml:
-    xml, count = re.subn(r"(<manifest\b[^>]*>)", r"\1\n    " + permission, xml, count=1)
-    if count != 1:
-        raise SystemExit("Impossible de trouver la balise ouvrante <manifest>.")
-ET.fromstring(xml)
+permissions = [
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.QUERY_ALL_PACKAGES",
+]
+match = re.search(r"<manifest\b[^>]*>", xml)
+if not match:
+    raise SystemExit("Balise racine <manifest> introuvable dans AndroidManifest.xml.")
+for permission in permissions:
+    tag = f'<uses-permission android:name="{permission}" />'
+    if permission not in xml:
+        xml = xml[:match.end()] + "\n    " + tag + xml[match.end():]
+        match = re.search(r"<manifest\b[^>]*>", xml)
 manifest.write_text(xml, encoding="utf-8")
-print("Plugin natif enregistré et manifeste Android valide.")
+try:
+    ET.fromstring(xml)
+except ET.ParseError as exc:
+    raise SystemExit(f"AndroidManifest.xml invalide après modification : {exc}")
+
+print("OK : plugin natif enregistré, permissions ajoutées et manifeste XML validé.")
