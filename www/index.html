@@ -2,125 +2,295 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1457d9">
-<title>APP STORE ADMINS</title>
+<title>APP STORE</title>
 <style>
-:root{--blue:#1457d9;--blue2:#3678f4;--navy:#102b5c;--ink:#17233b;--muted:#71809b;--bg:#f4f7fc;--card:#fff;--line:#e8edf6;--soft:#eaf1ff;--green:#14966b;--red:#d94b5b;--shadow:0 12px 32px rgba(27,67,130,.09)}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#347cff,#104bc2);display:grid;place-items:center;color:white;box-shadow:0 7px 16px #1457d944}.brand-mark svg{width:25px}.brand-name{font-size:17px;font-weight:950;letter-spacing:.4px;color:var(--navy)}.brand-name small{display:block;font-size:9px;letter-spacing:1.6px;color:var(--muted);margin-top:2px}
-.topbar{height:69px;background:#ffffffed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top-inner{max-width:1160px;height:100%;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.user-area{display:flex;align-items:center;gap:10px}.user-name{font-size:12px;font-weight:800}.user-email{font-size:10px;color:var(--muted);margin-top:3px}.avatar{width:40px;height:40px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:900}
-main{max-width:1160px;margin:auto;padding:25px 20px 55px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.welcome h1{font-size:clamp(23px,4vw,31px);margin:0;letter-spacing:-.8px}.welcome p{font-size:13px;color:var(--muted);margin:7px 0 0}.btn{border:0;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #1457d92b}.btn-light{background:var(--soft);color:var(--blue)}.btn-danger{background:#fff0f1;color:var(--red)}.btn-white{background:#fff;color:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}.stat-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 18px #183b7207}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:750}.stat-icon{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:16px}.stat-number{font-size:27px;font-weight:950;margin-top:12px;color:var(--navy)}.stat-foot{font-size:10px;color:var(--muted);margin-top:3px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 18px #183b7207;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:16px;margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.search{width:min(250px,45%);height:39px;border:1px solid var(--line);border-radius:11px;background:#f8faff;padding:0 12px;outline:none;font-size:12px}.search:focus,input:focus,textarea:focus,select:focus{border-color:#8db2ff;box-shadow:0 0 0 3px #1457d918;outline:none}
-.app-list{padding:5px 18px}.app-row{display:grid;grid-template-columns:minmax(0,1.7fr) .7fr .7fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.app-row:last-child{border:0}.app-info{display:flex;align-items:center;gap:12px;min-width:0}.app-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;object-fit:cover;background:linear-gradient(145deg,#4b91ff,#1450c9);display:grid;place-items:center;color:white;font-weight:900;font-size:18px}.app-name{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app-meta{font-size:10px;color:var(--muted);margin-top:4px}.pill{display:inline-block;padding:5px 8px;border-radius:8px;background:#e9f8f2;color:#16835f;font-size:10px;font-weight:850}.row-label{font-size:11px;color:#65738c}.row-actions{display:flex;gap:6px}.icon-btn{width:33px;height:33px;border:0;border-radius:10px;background:#f2f5fb;color:#51617d;font-size:15px}.empty{padding:42px 18px;text-align:center;color:var(--muted);font-size:12px}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
-.auth-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,#dce9ff,transparent 32%),radial-gradient(circle at 85% 90%,#e4edff,transparent 35%),#f5f8fe}.auth-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:0 25px 65px #173d7c18}.auth-card .brand{justify-content:center;margin-bottom:25px}.auth-card h1{text-align:center;font-size:23px;margin:0}.auth-sub{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 22px}.field-label{display:block;font-size:11px;font-weight:850;margin:14px 0 7px}.field{width:100%;height:45px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fbfcff;font-size:12px}.auth-switch{text-align:center;color:var(--muted);font-size:11px;margin:17px 0 0}.link-btn{border:0;background:none;color:var(--blue);font-weight:900;padding:4px}.auth-error{display:none;background:#fff0f1;color:#b53646;padding:10px;border-radius:10px;font-size:11px;margin-top:12px}.auth-note{background:#f1f6ff;color:#536b92;padding:11px;border-radius:11px;font-size:10px;line-height:1.5;margin-top:15px}
-.overlay{position:fixed;inset:0;background:#0d1b35a8;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{width:min(650px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:23px;box-shadow:0 25px 80px #06132c55}.modal-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2}.modal-head h3{margin:0;font-size:16px}.close{border:0;width:34px;height:34px;border-radius:11px;background:#f1f4fa;color:#53627d;font-size:20px}.modal-body{padding:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.form-control{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfcff;font-size:12px}.form-control[type=file]{padding:9px}.help{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}.upload-box{border:1px dashed #b9c9e3;border-radius:14px;padding:14px;background:#f8faff}.preview-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.preview-list img{width:65px;height:65px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.preview-icon{width:65px;height:65px;object-fit:cover;border-radius:15px}.form-actions{display:flex;gap:9px;margin-top:20px}.form-actions button{flex:1}
-.tutorial{width:min(430px,100%);padding:25px;text-align:center}.tut-visual{width:140px;height:140px;margin:4px auto 20px;border-radius:36px;background:linear-gradient(145deg,#eaf2ff,#d5e5ff);display:grid;place-items:center;color:var(--blue)}.tut-visual svg{width:72px;height:72px}.tut-step{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}.tutorial h2{font-size:22px;margin:10px 0 8px}.tutorial p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 auto 20px;max-width:320px}.dots{display:flex;justify-content:center;gap:7px;margin:17px}.dot{width:7px;height:7px;border-radius:10px;background:#d5deed}.dot.active{width:22px;background:var(--blue)}.tut-controls{display:flex;gap:9px}.tut-controls button{flex:1}
-.no-select,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.field,textarea{user-select:text;-webkit-user-select:text}.settings-box{padding:18px;line-height:1.6;font-size:12px}.feedback-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.feedback-stars{color:#e7a329}.toast{position:fixed;z-index:90;bottom:25px;left:50%;transform:translate(-50%,20px);background:#152b50;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){main{padding:20px 14px 40px}.stats{grid-template-columns:repeat(2,1fr)}.app-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.app-row .row-label{display:none}.row-actions{justify-content:flex-end}.welcome{align-items:flex-start;flex-direction:column}.welcome .btn{width:100%}}
-@media(max-width:480px){.top-inner{padding:0 13px}.brand-name{font-size:15px}.user-meta{display:none}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.auth-card{padding:22px}.stat-card{padding:14px}.stat-number{font-size:24px}}
+:root{
+  --blue:#1457d9;--blue2:#3678f4;--navy:#102b5c;--ink:#17233b;
+  --muted:#71809b;--bg:#f4f7fc;--card:#fff;--line:#e8edf6;
+  --soft:#eaf1ff;--green:#14966b;--shadow:0 12px 32px rgba(27,67,130,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:13px}
+.brand{display:flex;align-items:center;gap:10px;min-width:fit-content}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#347cff,#104bc2);display:grid;place-items:center;color:#fff;box-shadow:0 7px 16px #1457d944}
+.brand-mark svg{width:25px;height:25px}
+.brand-name{font-weight:900;letter-spacing:.4px;font-size:18px;color:var(--navy)}
+.brand-name small{display:block;font-size:10px;color:var(--muted);font-weight:650;letter-spacing:1.5px;margin-top:1px}
+.search-wrap{margin-left:auto;max-width:430px;flex:1;position:relative}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;color:#8190a9}
+.search-wrap input{width:100%;height:44px;border:1px solid var(--line);background:#f7f9fd;border-radius:15px;padding:0 14px 0 43px;outline:none;color:var(--ink)}
+.search-wrap input:focus{border-color:#8db2ff;box-shadow:0 0 0 3px #1457d918;background:#fff}
+.avatar{width:42px;height:42px;border:0;border-radius:14px;background:var(--soft);color:var(--blue);font-weight:900}
+main{max-width:1120px;margin:auto;padding:22px 18px 105px}
+.hero{position:relative;overflow:hidden;border-radius:27px;padding:27px 27px 25px;background:linear-gradient(115deg,#103b94,#1765e8 65%,#4387ff);color:#fff;box-shadow:0 17px 38px #1457d92b}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:260px;height:260px;right:-65px;top:-125px}
+.hero:after{width:190px;height:190px;right:70px;top:115px}
+.hero-content{position:relative;z-index:1;max-width:600px}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase;color:#cfe0ff}
+.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:12px 0 10px;letter-spacing:-1px}
+.hero p{color:#e1ebff;line-height:1.55;margin:0;max-width:480px;font-size:14px}
+.hero-actions{display:flex;gap:10px;margin-top:21px;flex-wrap:wrap}
+.btn-white,.btn-glass{border:0;border-radius:13px;padding:12px 17px;font-weight:800;font-size:13px}
+.btn-white{background:#fff;color:#1457d9}
+.btn-glass{background:#ffffff20;color:#fff;border:1px solid #ffffff45}
+.hero-art{position:absolute;right:50px;top:50%;transform:translateY(-50%) rotate(8deg);width:132px;height:132px;border-radius:34px;background:linear-gradient(145deg,#fff,#dce9ff);box-shadow:0 20px 35px #062a6b55;display:grid;place-items:center;color:var(--blue)}
+.hero-art svg{width:75px;height:75px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 2px 14px;gap:12px}
+.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}
+.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.text-btn{border:0;background:transparent;color:var(--blue);font-weight:800;font-size:12px;padding:8px}
+.categories{display:flex;gap:9px;overflow:auto;padding:2px 1px 8px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#53627d;border-radius:13px;padding:10px 15px;font-size:12px;font-weight:750}
+.cat.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 15px #1457d933}
+.featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.app-card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:0 5px 18px #183b7208;transition:.2s;min-width:0}
+.app-card:active{transform:scale(.985)}
+.card-top{display:flex;gap:12px;align-items:center}
+.app-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;box-shadow:inset 0 1px 0 #ffffff55}
+.icon-blue{background:linear-gradient(145deg,#4b91ff,#1450c9)}
+.icon-purple{background:linear-gradient(145deg,#a18bff,#6246cf)}
+.icon-orange{background:linear-gradient(145deg,#ffbd65,#ed7542)}
+.app-title{font-weight:850;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-dev{font-size:11px;color:var(--muted);margin-top:4px}
+.demo-tag{display:inline-block;margin-top:5px;padding:3px 7px;background:#fff4df;color:#986319;border-radius:6px;font-size:9px;font-weight:850;letter-spacing:.5px}
+.app-desc{font-size:12px;line-height:1.5;color:#66758f;margin:13px 0 12px;min-height:36px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rating{font-size:11px;color:#65738c;font-weight:750}
+.rating b{color:#e7a329;font-size:13px}
+.card-open{border:0;background:var(--soft);color:var(--blue);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:850}
+.empty{display:none;text-align:center;padding:38px 18px;background:#fff;border:1px dashed #cbd7eb;border-radius:18px;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);margin-bottom:5px}
+.bottom-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav-inner{width:min(520px,100%);display:flex;justify-content:space-around}
+.nav-item{border:0;background:transparent;color:#8b98ad;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:750;padding:5px 17px}
+.nav-item svg{width:21px;height:21px}
+.nav-item.active{color:var(--blue)}
+.overlay{position:fixed;inset:0;background:#0d1b35a8;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 25px 80px #06132c55}
+.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{margin:0;font-size:17px}
+.close{border:0;width:34px;height:34px;border-radius:11px;background:#f1f4fa;color:#53627d;font-size:20px}
+.modal-body{padding:20px}
+.detail-top{display:flex;gap:14px;align-items:center}
+.detail-icon{width:70px;height:70px;border-radius:21px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.detail-title{font-size:20px;font-weight:900}
+.detail-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.stats{display:flex;gap:0;margin:19px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:14px}.stat span{font-size:10px;color:var(--muted)}
+.primary{border:0;background:var(--blue);color:#fff;border-radius:13px;padding:13px 17px;font-weight:850;width:100%;box-shadow:0 7px 16px #1457d92b}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:11px 14px;font-weight:800}
+.detail-desc{font-size:13px;line-height:1.65;color:#5d6c85}
+.notice{background:#fff7e8;color:#855c16;border:1px solid #f5e4c2;border-radius:12px;padding:11px 12px;font-size:11px;line-height:1.5;margin-top:12px}
+.detail-actions{display:flex;gap:9px;margin:15px 0}
+.detail-actions button{flex:1}
+.field-label{display:block;font-size:12px;font-weight:800;margin:15px 0 7px}
+textarea{width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:11px;outline:none}
+textarea:focus{border-color:#8db2ff}
+.stars{display:flex;gap:6px;margin:7px 0 13px}
+.star{border:0;background:#f1f4fa;color:#b3bdce;border-radius:9px;width:37px;height:37px;font-size:22px}
+.star.selected{color:#efa928;background:#fff5dc}
+.comment{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.comment b{font-size:12px}.comment p{color:#65738c;line-height:1.5;margin:5px 0}
+.tutorial{width:min(430px,100%);padding:25px;text-align:center}
+.tut-visual{width:145px;height:145px;margin:5px auto 22px;border-radius:38px;background:linear-gradient(145deg,#eaf2ff,#d5e5ff);display:grid;place-items:center;color:var(--blue)}
+.tut-visual svg{width:75px;height:75px}
+.tut-step{font-size:10px;font-weight:900;letter-spacing:1.7px;color:var(--blue);text-transform:uppercase}
+.tutorial h2{font-size:23px;margin:10px 0 8px}
+.tutorial p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 auto 20px;max-width:320px}
+.dots{display:flex;justify-content:center;gap:7px;margin:18px 0}
+.dot{width:7px;height:7px;border-radius:10px;background:#d5deed}
+.dot.active{width:22px;background:var(--blue)}
+.tut-controls{display:flex;gap:9px}
+.tut-controls button{flex:1}
+.no-select,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{user-select:text;-webkit-user-select:text}.rating-bars{display:grid;gap:5px;margin:10px 0 16px}.rating-row{display:grid;grid-template-columns:22px 1fr 28px;gap:8px;align-items:center;font-size:11px;color:#65738c}.rating-track{height:7px;background:#edf1f7;border-radius:9px;overflow:hidden}.rating-fill{height:100%;background:#efa928;border-radius:9px}.download-progress{display:none;margin:12px 0;padding:12px;background:#f1f6ff;border-radius:12px}.download-progress.show{display:block}.download-track{height:9px;background:#dce7fb;border-radius:10px;overflow:hidden;margin:8px 0}.download-fill{height:100%;width:0;background:#1457d9;transition:width .15s}.settings-box{padding:18px;line-height:1.6;font-size:12px}.photo-viewer{position:fixed;inset:0;background:#07152deF;z-index:100;display:none;align-items:center;justify-content:center;padding:15px}.photo-viewer.show{display:flex}.photo-viewer img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:12px}.toast{position:fixed;z-index:90;bottom:88px;left:50%;transform:translate(-50%,20px);background:#152b50;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){main{padding:16px 14px 100px}.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px 21px}.hero-art{right:20px;width:90px;height:90px;border-radius:25px}.hero-art svg{width:53px}.hero-content{max-width:75%}}
+@media(max-width:470px){.brand-name{font-size:15px}.brand-mark{width:39px;height:39px}.top-inner{gap:9px;padding:10px 12px}.avatar{width:39px;height:39px}.search-wrap{max-width:none}.featured{grid-template-columns:1fr}.app-card{padding:14px}.hero-art{opacity:.75;right:10px;width:72px;height:72px}.hero-content{max-width:83%}.hero h1{font-size:28px}.hero p{font-size:12px}.section-head h2{font-size:17px}}
+.installed-state{background:#e8f7ee!important;color:#187a43!important;border:1px solid #b8e5c8!important;opacity:1!important}
 </style>
 </head>
 <body>
-<div id="authScreen" class="auth-screen">
- <div class="auth-card">
-  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7.2L18 8.3v10.2a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 18.5v-12A2 2 0 0 1 8 4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 4.8v4h4M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-name">APP STORE ADMINS<small>ESPACE DE PUBLICATION</small></div></div>
-  <div id="loginPanel">
-   <h1>Bon retour !</h1><p class="auth-sub">Connectez-vous pour gérer et publier vos applications.</p>
-   <form id="loginForm">
-    <label class="field-label" for="loginEmail">Adresse e-mail ou téléphone</label><input class="field" id="loginEmail" type="text" required autocomplete="username" placeholder="E-mail ou +243..."><input type="hidden" id="loginPhone">
-    <label class="field-label" for="loginPassword">Mot de passe</label><input class="field" id="loginPassword" type="password" required autocomplete="current-password" placeholder="Votre mot de passe">
-    <div id="loginError" class="auth-error"></div><button class="btn btn-primary" style="width:100%;margin-top:19px">Se connecter</button>
-   </form>
-   <p class="auth-switch">Vous n'avez pas encore de compte ? <button class="link-btn" id="showRegister">Créer un compte</button></p>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7.2l3.8 3.8v10.2A1.5 1.5 0 0 1 16.5 20h-9A1.5 1.5 0 0 1 6 18.5v-12A2 2 0 0 1 8 4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 4.8v4h4M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-name">APP STORE<small>DÉCOUVREZ • INSTALLEZ</small></div>
+    </div>
+    <label class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="Rechercher une application…" autocomplete="off">
+    </label>
+    <select id="languageSelect" class="secondary" aria-label="Language"><option value="fr">FR</option><option value="en">EN</option></select><button class="avatar" id="profileBtn" aria-label="Profil">U</button>
   </div>
-  <div id="registerPanel" hidden>
-   <h1>Créer un compte admin</h1><p class="auth-sub">Inscrivez-vous pour commencer à publier vos applications.</p>
-   <form id="registerForm">
-    <label class="field-label" for="regName">Nom du développeur</label><input class="field" id="regName" required minlength="2" autocomplete="name" placeholder="Votre nom">
-    <label class="field-label" for="regCountry">Pays / indicatif téléphonique</label><select class="field" id="regCountry"><option value="+243">RD Congo (+243)</option><option value="+33">France (+33)</option><option value="+1">États-Unis / Canada (+1)</option><option value="+44">Royaume-Uni (+44)</option><option value="+32">Belgique (+32)</option><option value="+41">Suisse (+41)</option><option value="+49">Allemagne (+49)</option><option value="+27">Afrique du Sud (+27)</option><option value="+242">Congo-Brazzaville (+242)</option><option value="+254">Kenya (+254)</option><option value="+234">Nigeria (+234)</option><option value="+256">Ouganda (+256)</option><option value="+255">Tanzanie (+255)</option><option value="+260">Zambie (+260)</option></select><label class="field-label" for="regPhone">Numéro de téléphone</label><input class="field" id="regPhone" type="tel" autocomplete="tel-national" placeholder="Votre numéro sans le 0 initial"><label class="field-label" for="regEmail">Adresse e-mail (facultative si téléphone fourni)</label><input class="field" id="regEmail" type="email" autocomplete="email" placeholder="vous@exemple.com">
-    <label class="field-label" for="regPassword">Mot de passe (8 caractères minimum)</label><input class="field" id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Créer un mot de passe">
-    <label class="field-label" for="regConfirm">Confirmer le mot de passe</label><input class="field" id="regConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Répéter le mot de passe">
-    <div id="registerError" class="auth-error"></div><button class="btn btn-primary" style="width:100%;margin-top:19px">Créer mon compte</button>
-   </form>
-   <p class="auth-switch">Vous avez déjà un compte ? <button class="link-btn" id="showLogin">Se connecter</button></p>
-  </div>
-  <div class="auth-note">Votre compte et vos publications sont gérés par le serveur APP STORE. Protégez votre mot de passe et ne le partagez avec personne.</div>
- </div>
-</div>
+</header>
 
-<div id="appShell" hidden>
-<header class="topbar"><div class="top-inner">
- <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7.2L18 8.3v10.2a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 18.5v-12A2 2 0 0 1 8 4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 4.8v4h4M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="brand-name">APP STORE ADMINS<small>ESPACE DE PUBLICATION</small></div></div>
- <div class="user-area"><div class="user-meta"><div class="user-name" id="headerName">Administrateur</div><div class="user-email" id="headerEmail"></div></div><div class="avatar" id="headerAvatar">A</div><button class="btn btn-light" id="settingsBtn">⚙ Règles</button><select id="languageSelect" class="btn btn-light" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option></select></div>
-</div></header>
 <main>
- <section class="welcome"><div><h1 id="welcomeTitle">Bonjour !</h1><p>Gérez vos applications et partagez-les avec la communauté APP STORE.</p></div><button class="btn btn-primary" id="addAppBtn">＋ Ajouter une application</button></section>
- <section class="stats">
-  <div class="stat-card"><div class="stat-top">Mes applications <span class="stat-icon">▣</span></div><div class="stat-number" id="statApps">0</div><div class="stat-foot">Applications publiées par vous</div></div>
-  <div class="stat-card"><div class="stat-top">Téléchargements <span class="stat-icon">↓</span></div><div class="stat-number" id="statDownloads">0</div><div class="stat-foot">Total comptabilisé par le serveur</div></div>
-  <div class="stat-card"><div class="stat-top">Notes reçues <span class="stat-icon">★</span></div><div class="stat-number" id="statRatings">0</div><div class="stat-foot">Évaluations des utilisateurs</div></div>
-  <div class="stat-card"><div class="stat-top">Commentaires <span class="stat-icon">☰</span></div><div class="stat-number" id="statComments">0</div><div class="stat-foot">Avis publiés sur vos applications</div></div>
- </section>
- <section class="panel">
-  <div class="panel-head"><div><h2>Mes applications</h2><p>Vos publications sont visibles dans votre espace de gestion.</p></div><input class="search" id="appSearch" placeholder="Rechercher…"></div>
-  <div class="app-list" id="appList"></div>
- </section>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Votre espace numérique</div>
+      <h1>Les bonnes applications,<br>au même endroit.</h1>
+      <p>Découvrez des applications utiles, explorez leurs fonctionnalités et trouvez celles qui vous correspondent.</p>
+      <div class="hero-actions">
+        <button class="btn-white" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer les applications</button>
+        <button class="btn-glass" id="replayTutorial">Découvrir APP STORE</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none"><rect x="17" y="12" width="66" height="76" rx="17" stroke="currentColor" stroke-width="5"/><path d="M34 35h32M34 49h32M34 63h19" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="13" fill="#fff" stroke="#1457d9" stroke-width="4"/><path d="m64 70 4 4 8-9" stroke="#1457d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Explorer par catégorie</h2><p>Trouvez rapidement ce dont vous avez besoin.</p></div>
+  </div>
+  <div class="categories" id="categories">
+    <button class="cat active" data-category="Toutes">Tout</button>
+    <button class="cat" data-category="Productivité">Productivité</button>
+    <button class="cat" data-category="Éducation">Éducation</button>
+    <button class="cat" data-category="Jeux">Jeux</button>
+    <button class="cat" data-category="Musique">Musique</button>
+    <button class="cat" data-category="Outils">Outils</button>
+    <button class="cat" data-category="Communication">Communication</button>
+    <button class="cat" data-category="Autre">Autre</button>
+  </div>
+
+  <section id="catalogue">
+    <div class="section-head">
+      <div><h2 id="catalogTitle">Applications à découvrir</h2><p id="catalogSubtitle">Une sélection de démonstration pour présenter APP STORE.</p></div>
+      <button class="text-btn" id="clearSearch" hidden>Effacer</button>
+    </div>
+    <div class="featured" id="appGrid"></div>
+    <div class="empty" id="emptyState"><strong>Aucune application trouvée</strong>Essayez un autre nom ou une autre catégorie.</div>
+  </section>
 </main>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-item active" data-nav="Accueil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z" stroke-linejoin="round"/></svg>Accueil
+    </button>
+    <button class="nav-item" data-nav="Explorer" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Explorer
+    </button>
+    <button class="nav-item" data-nav="Favoris" id="favoritesNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.8 8.8c0 5.2-8.8 10.1-8.8 10.1S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.7Z"/></svg>Favoris
+    </button>
+  </div>
+</nav>
+
+<div class="overlay" id="detailOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>Détails de l'application</h3><button class="close" data-close="detailOverlay">×</button></div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
 </div>
 
-<div class="overlay" id="appModal"><div class="modal">
- <div class="modal-head"><h3 id="formTitle">Ajouter une application</h3><button class="close" data-close="appModal">×</button></div>
- <div class="modal-body">
-  <form id="appForm">
-   <div class="form-grid">
-    <div class="full"><label class="field-label" for="appName">Nom de l'application *</label><input class="form-control" id="appName" required maxlength="60" placeholder="Ex. Mon application"></div>
-    <div><label class="field-label" for="appVersion">Version *</label><input class="form-control" id="appVersion" required maxlength="20" placeholder="1.0.0"></div>
-    <div><label class="field-label" for="appCategory">Catégorie *</label><select class="form-control" id="appCategory" required><option value="">Choisir une catégorie</option><option>Productivité</option><option>Éducation</option><option>Jeux</option><option>Musique</option><option>Communication</option><option>Outils</option><option>Autre</option></select></div>
-    <div class="full"><label class="field-label" for="appDescription">Description *</label><textarea class="form-control" id="appDescription" required maxlength="1200" rows="4" placeholder="Présentez les fonctions et les avantages de votre application…"></textarea></div>
-    <div class="full"><label class="field-label" for="appIcon">Icône de l'application</label><div class="upload-box"><input class="form-control" id="appIcon" type="file" accept="image/png,image/jpeg,image/webp"><div class="help">PNG, JPG ou WebP. Une image carrée est recommandée.</div><div class="preview-list" id="iconPreview"></div></div></div>
-    <div class="full"><label class="field-label" for="appImages">Images de présentation</label><div class="upload-box"><input class="form-control" id="appImages" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="help">Ajoutez plusieurs captures d'écran ou images pour présenter votre application.</div><div class="preview-list" id="imagesPreview"></div></div></div>
-    <div class="full"><label class="field-label" for="appApk">Fichier APK *</label><div class="upload-box"><input class="form-control" id="appApk" type="file" accept=".apk,application/vnd.android.package-archive" ><div class="help" id="apkHelp">Sélectionnez le fichier APK à distribuer. Le fichier APK sera transféré sur le serveur pour être téléchargé depuis APP STORE.</div><div class="help" id="apkCurrent"></div></div></div>
-   </div>
-   <div class="form-actions"><button type="button" class="btn btn-light" data-close="appModal">Annuler</button><button type="submit" class="btn btn-primary" id="publishBtn">Publier l'application</button></div>
-  </form>
- </div>
-</div></div>
+<div class="overlay" id="tutorialOverlay">
+  <div class="modal tutorial">
+    <div class="tut-visual" id="tutVisual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    </div>
+    <div class="tut-step" id="tutStep">Bienvenue • 1/4</div>
+    <h2 id="tutTitle">Bienvenue sur APP STORE</h2>
+    <p id="tutText">Découvrez un espace simple pour trouver des applications utiles et intéressantes.</p>
+    <div class="dots" id="tutDots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="tut-controls">
+      <button class="secondary" id="tutSkip">Passer</button>
+      <button class="primary" id="tutNext">Suivant</button>
+    </div>
+  </div>
+</div>
 
-<div class="overlay" id="feedbackModal"><div class="modal"><div class="modal-head"><h3>Avis et commentaires</h3><button class="close" data-close="feedbackModal">×</button></div><div class="modal-body" id="feedbackBody">Chargement…</div></div></div><div class="overlay" id="settingsModal"><div class="modal"><div class="modal-head"><h3>Règles d’utilisation</h3><button class="close" data-close="settingsModal">×</button></div><div class="settings-box"><p>• Publiez uniquement des applications dont vous détenez les droits.</p><p>• Fournissez une description, une version et des images exactes.</p><p>• Ne publiez pas de contenu dangereux, trompeur ou illégal.</p><p>• Les commentaires et notes des utilisateurs doivent être respectés.</p><p>• Les fichiers APK sont hébergés sur le serveur ; vérifiez-les avant publication.</p><p>• Les téléchargements sont comptabilisés. APP STORE ne garantit pas la sécurité de chaque APK.</p></div></div></div><div class="toast" id="toast"></div>
+<div class="overlay" id="profileOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3>Espace utilisateur</h3><button class="close" data-close="profileOverlay">×</button></div>
+    <div class="modal-body">
+      <p class="detail-desc">Vous pouvez parcourir et télécharger les applications sans compte. Pour publier un commentaire ou une note, indiquez simplement le nom à afficher. Les avis sont envoyés au serveur APP STORE.</p>
+      <button class="secondary" id="settingsBtn" style="width:100%;margin:12px 0">⚙ Paramètres et règles</button><button class="primary" id="showTutorialFromProfile">Revoir le tutoriel</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="settingsOverlay"><div class="modal"><div class="modal-head"><h3>Paramètres et règles</h3><button class="close" data-close="settingsOverlay">×</button></div><div class="settings-box"><p>• Téléchargez les applications à partir de leurs fiches officielles.</p><p>• Vérifiez le nom du développeur, la version et les autorisations demandées.</p><p>• Les APK doivent être installés avec l’autorisation du système Android.</p><p>• Respectez les droits d’auteur et la vie privée.</p><p>• Les notes et commentaires doivent rester respectueux.</p><p>• APP STORE ne peut garantir la sécurité de chaque application publiée.</p></div></div></div><div class="photo-viewer" id="photoViewer"><button class="close" id="photoClose" style="position:absolute;top:18px;right:18px">×</button><img id="photoViewerImg" alt="Aperçu de l’image"></div><div class="toast" id="toast"></div>
 
 <script>
-const API_BASE='https://app-store-server-bpj3.onrender.com';
-const $=id=>document.getElementById(id);let currentUser=null,editingId=null,iconFile=null,imageFiles=[],apkFile=null,apps=[];
-const tokenKey='as_admin_api_token';
-const icons={welcome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>',manage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>'};
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function api(path,options={}){options.headers={...(options.headers||{})};const token=localStorage.getItem(tokenKey);if(token)options.headers.Authorization='Bearer '+token;let r;try{r=await fetch(API_BASE+path,options)}catch(networkError){const err=new Error('Connexion au serveur impossible. Vérifiez Internet puis réessayez.');err.network=true;throw err;}let data={};try{data=await r.json()}catch(e){}if(!r.ok){const err=new Error(data.detail||'Une erreur est survenue.');err.status=r.status;throw err;}return data;}
-function showAuth(which){$('loginPanel').hidden=which!=='login';$('registerPanel').hidden=which!=='register';$('loginError').style.display='none';$('registerError').style.display='none'}$('showRegister').onclick=()=>showAuth('register');$('showLogin').onclick=()=>showAuth('login');
-function showError(id,msg){$(id).textContent=msg;$(id).style.display='block'}
-$('registerForm').onsubmit=async e=>{e.preventDefault();const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),phone=($('regCountry').value+$('regPhone').value.replace(/^0+|[^0-9]/g,'')).trim(),pass=$('regPassword').value,confirm=$('regConfirm').value;if(pass!==confirm){showError('registerError','Les deux mots de passe ne correspondent pas.');return;}try{const d=await api('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email:email||null,phone:phone.length>4?phone:null,password:pass})});localStorage.setItem(tokenKey,d.access_token);e.target.reset();await loginUser(d.admin,true);}catch(err){showError('registerError',err.message)}};
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('loginEmail').value.includes('@')?$('loginEmail').value.trim():null,phone:$('loginEmail').value.includes('@')?null:$('loginEmail').value.trim(),password:$('loginPassword').value})});localStorage.setItem(tokenKey,d.access_token);e.target.reset();await loginUser(d.admin,true);}catch(err){showError('loginError',err.message)}};
-async function loginUser(user){currentUser=user;try{localStorage.setItem('as_admin_cached_user',JSON.stringify(user))}catch(e){}$('authScreen').hidden=true;$('appShell').hidden=false;window.scrollTo({top:0,behavior:'instant'});$('headerName').textContent=user.name;$('headerEmail').textContent=user.email||user.phone||'';$('headerAvatar').textContent=user.name.charAt(0).toUpperCase();$('welcomeTitle').textContent='Bonjour, '+user.name.split(' ')[0]+' !';await renderApps()}
-async function showFeedback(id){$('feedbackBody').textContent='Chargement…';$('feedbackModal').classList.add('show');try{const d=await api(`/api/admin/apps/${id}/feedback`);const ratings=d.ratings||[],comments=d.comments||[];$('feedbackBody').innerHTML=`<h4>${ratings.length} avis</h4>${ratings.map(r=>`<div class="feedback-item"><span class="feedback-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span> <small>${new Date(r.created_at).toLocaleString()}</small></div>`).join('')||'<p>Aucun avis.</p>'}<h4 style="margin-top:18px">${comments.length} commentaires</h4>${comments.map(c=>`<div class="feedback-item"><b>${escapeHTML(c.author)}</b><p>${escapeHTML(c.text)}</p><button class="btn btn-danger" onclick="removeComment(${c.id},${id})">Supprimer</button></div>`).join('')||'<p>Aucun commentaire.</p>'}<p class="help">Le serveur ne connaît pas l’identité des personnes qui téléchargent sans compte utilisateur. Seul le total est disponible.</p>`;}catch(e){$('feedbackBody').textContent=e.message}}async function removeComment(cid,aid){if(!confirm('Supprimer ce commentaire ?'))return;try{await api(`/api/admin/comments/${cid}`,{method:'DELETE'});showFeedback(aid);renderApps()}catch(e){toast(e.message)}}
-function logout(){currentUser=null;localStorage.removeItem(tokenKey);localStorage.removeItem('as_admin_cached_user');$('appShell').hidden=true;$('authScreen').hidden=false;showAuth('login')}$('logoutBtn').onclick=logout;
-async function boot(){const token=localStorage.getItem(tokenKey);if(!token){$('authScreen').hidden=false;$('appShell').hidden=true;return;}try{const user=await api('/api/auth/me');await loginUser(user,false)}catch(e){if(e.status===401||e.status===403){localStorage.removeItem(tokenKey);localStorage.removeItem('as_admin_cached_user');$('authScreen').hidden=false;$('appShell').hidden=true;showAuth('login');return;}let cached=null;try{cached=JSON.parse(localStorage.getItem('as_admin_cached_user')||'null')}catch(x){}if(cached){await loginUser(cached,false);toast('Session conservée. Serveur momentanément inaccessible : certaines données nécessitent Internet.')}else{$('authScreen').hidden=false;$('appShell').hidden=true;showAuth('login');toast('Impossible de vérifier la session. Réessayez avec Internet.')}}}
-async function renderApps(){try{const d=await api('/api/admin/apps');apps=d.items||[];}catch(e){toast(e.message);if(e.message.includes('Session')||e.message.includes('session'))logout();return;}const query=$('appSearch').value.trim().toLowerCase(),list=apps.filter(a=>(a.name+' '+a.category).toLowerCase().includes(query));$('statApps').textContent=apps.length;$('statDownloads').textContent=apps.reduce((n,a)=>n+(a.downloads||0),0);$('statRatings').textContent=apps.reduce((n,a)=>n+(a.rating_count||0),0);$('statComments').textContent=apps.reduce((n,a)=>n+(a.comment_count||0),0);$('appList').innerHTML=list.length?list.map(a=>`<div class="app-row"><div class="app-info">${a.icon_url?`<img class="app-icon" src="${API_BASE+a.icon_url}" alt="">`:`<div class="app-icon">${escapeHTML(a.name.slice(0,1).toUpperCase())}</div>`}<div style="min-width:0"><div class="app-name">${escapeHTML(a.name)}</div><div class="app-meta">${escapeHTML(a.category)} · Version ${escapeHTML(a.version)}</div></div></div><div class="row-label"><span class="pill">En ligne</span></div><div class="row-label">${a.downloads||0} téléchargement(s)</div><div class="row-actions"><button class="icon-btn" title="Avis et commentaires" onclick="showFeedback(${a.id})">★</button><button class="icon-btn" title="Mettre à jour l’application" aria-label="Mettre à jour l’application" onclick="editApp(${a.id})">↻</button><button class="icon-btn" title="Supprimer" onclick="deleteApp(${a.id})">⌫</button></div></div>`).join(''):`<div class="empty"><strong>${apps.length?'Aucun résultat':'Vous n’avez pas encore publié d’application'}</strong>${apps.length?'Essayez un autre terme de recherche.':'Cliquez sur « Ajouter une application » pour commencer votre première publication.'}</div>`}
-function escapeFileURL(url){return url?API_BASE+url:''}$('appSearch').oninput=renderApps;$('addAppBtn').onclick=()=>openAppForm();
-function openAppForm(app=null){editingId=app?.id||null;iconFile=null;imageFiles=[];apkFile=null;$('appForm').reset();$('formTitle').textContent=app?'Modifier l’application':'Ajouter une application';$('publishBtn').textContent=app?'Enregistrer la mise à jour':'Publier l’application';$('appName').value=app?.name||'';$('appVersion').value=app?.version||'1.0.0';$('appCategory').value=app?.category||'';$('appDescription').value=app?.description||'';$('appApk').required=!app;$('apkHelp').textContent='Sélectionnez le fichier APK à distribuer. Il sera transféré sur le serveur APP STORE.';$('apkCurrent').textContent=app?`APK actuel : ${app.apk_filename||'fichier enregistré sur le serveur'}. Laissez vide pour le conserver.`:'Aucun fichier sélectionné.';$('iconPreview').innerHTML=app?.icon_url?`<img class="preview-icon" src="${escapeFileURL(app.icon_url)}" alt="Icône">`:'';$('imagesPreview').innerHTML=(app?.images||[]).map(x=>`<img src="${escapeFileURL(x)}" alt="Image de présentation">`).join('');$('appModal').classList.add('show')}
-$('appIcon').onchange=e=>{iconFile=e.target.files[0]||null;if(iconFile){if(iconFile.size>8*1024*1024){toast('Icône trop volumineuse (8 Mo maximum).');e.target.value='';iconFile=null;return;}const u=URL.createObjectURL(iconFile);$('iconPreview').innerHTML=`<img class="preview-icon" src="${u}" alt="Icône">`}};
-$('appImages').onchange=e=>{imageFiles=[...e.target.files];if(imageFiles.length>8||imageFiles.some(f=>f.size>8*1024*1024)){toast('Maximum 8 images de 8 Mo chacune.');e.target.value='';imageFiles=[];return;}$('imagesPreview').innerHTML=imageFiles.map(f=>`<img src="${URL.createObjectURL(f)}" alt="Image de présentation">`).join('')};
-$('appApk').onchange=e=>{apkFile=e.target.files[0]||null;if(apkFile){if(!apkFile.name.toLowerCase().endsWith('.apk')){toast('Veuillez sélectionner un fichier .apk.');e.target.value='';apkFile=null;return;}if(apkFile.size>300*1024*1024){toast('APK trop volumineux (300 Mo maximum).');e.target.value='';apkFile=null;return;}$('apkCurrent').textContent=`Nouveau fichier : ${apkFile.name} (${(apkFile.size/1024/1024).toFixed(1)} Mo)`}};
-$('appForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData();fd.append('name',$('appName').value.trim());fd.append('version',$('appVersion').value.trim());fd.append('category',$('appCategory').value);fd.append('description',$('appDescription').value.trim());if(iconFile)fd.append('icon',iconFile);imageFiles.forEach(f=>fd.append('images',f));if(apkFile)fd.append('apk',apkFile);if(!editingId&&!apkFile){toast('Ajoutez le fichier APK avant de publier.');return;}const btn=$('publishBtn');btn.disabled=true;btn.textContent='Envoi en cours…';try{await api(editingId?`/api/admin/apps/${editingId}`:'/api/admin/apps',{method:editingId?'PUT':'POST',body:fd});$('appModal').classList.remove('show');await renderApps();toast(editingId?'Application mise à jour sur le serveur.':'Application publiée sur APP STORE !');}catch(err){toast(err.message)}finally{btn.disabled=false;btn.textContent=editingId?'Enregistrer la mise à jour':'Publier l’application'}};
-function editApp(id){const app=apps.find(a=>a.id===id);if(app)openAppForm(app)}async function deleteApp(id){const app=apps.find(a=>a.id===id);if(!app||!confirm(`Supprimer définitivement « ${app.name} » du serveur APP STORE ?`))return;try{await api(`/api/admin/apps/${id}`,{method:'DELETE'});await renderApps();toast('Application supprimée du serveur.')}catch(e){toast(e.message)}}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('show'));$('appModal').addEventListener('click',e=>{if(e.target.id==='appModal')$('appModal').classList.remove('show')});
-$('settingsBtn').onclick=()=>$('settingsModal').classList.add('show');$('languageSelect').onchange=e=>{const en=e.target.value==='en';$('welcomeTitle').textContent=en?'Welcome, '+(currentUser?.name||'')+'!':'Bonjour, '+(currentUser?.name||'')+' !';$('addAppBtn').textContent=en?'＋ Add an application':'＋ Ajouter une application';$('settingsBtn').textContent=en?'⚙ Rules':'⚙ Règles';};
-// Android back key / browser history: close the topmost modal before leaving the page.
-function closeTopLayer(){const layers=['feedbackModal','settingsModal','appModal'];for(const id of layers){const el=$(id);if(el&&el.classList.contains('show')){el.classList.remove('show');return true}}return false}history.pushState({asLayer:true},'','#app');window.addEventListener('popstate',()=>{if(closeTopLayer())history.pushState({asLayer:true},'','#app')});
-// Disable text selection except editable fields.
-document.addEventListener('contextmenu',e=>{if(!e.target.matches('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.matches('input,textarea'))e.preventDefault()});
-boot();
+const API_BASE = 'https://app-store-server-bpj3.onrender.com';
+let apps=[], activeCategory="Toutes", searchTerm="", favorites=JSON.parse(localStorage.getItem("as_favorites")||"[]");
+let currentApp=null, currentRating=0;
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fileURL(path){return path ? (String(path).startsWith('http')?path:API_BASE+path) : '';}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2800);}
+async function api(path,options={}){const r=await fetch(API_BASE+path,options);let data={};try{data=await r.json()}catch(e){}if(!r.ok)throw new Error(data.detail||'Une erreur est survenue.');return data;}
+function normalize(a){return {...a,packageName:a.package_name||a.packageName||'',versionCode:Number(a.version_code??a.versionCode??0),dev:a.developer||'Développeur',rating:Number(a.rating_average||0),downloads:Number(a.downloads||0),size:a.apk_size?`${(a.apk_size/1024/1024).toFixed(1)} Mo`:'—',icon_url:fileURL(a.icon_url),images:(a.images||[]).map(fileURL)};}
+function nativeInstaller(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.NativeApkInstaller?window.Capacitor.Plugins.NativeApkInstaller:null;}
+async function getAppInstallState(a){const native=nativeInstaller();if(!native||!a.packageName)return {state:'unknown'};try{const info=await native.getInstalledAppInfo({packageName:a.packageName});if(!info.installed)return {state:'not_installed'};const installed=Number(info.versionCode)||0;return {state:a.versionCode>0&&installed>0&&a.versionCode>installed?'update':'installed',installedVersionCode:installed,installedVersionName:info.versionName||''};}catch(e){return {state:'unknown'};}}
+async function updateInstallButton(a){const btn=$('downloadBtn');if(!btn)return;const result=await getAppInstallState(a);if(result.state==='installed'){btn.textContent='✓ Installée';btn.classList.add('installed-state');btn.disabled=true;btn.title='Cette application est déjà à jour.';}else if(result.state==='update'){btn.textContent='↻ Mettre à jour';btn.classList.remove('installed-state');btn.disabled=false;btn.title='Une version plus récente est disponible.';}else{btn.textContent='↓ Télécharger l’APK';btn.classList.remove('installed-state');btn.disabled=false;btn.title='Télécharger l’application';}}
+async function loadApps(){
+ $('catalogSubtitle').textContent='Chargement des applications publiées…';
+ try{const params=new URLSearchParams();if(searchTerm)params.set('q',searchTerm);if(activeCategory!=='Toutes')params.set('category',activeCategory);const data=await api('/api/apps?'+params.toString());apps=(data.items||[]).map(normalize);renderApps();}
+ catch(e){apps=[];renderApps();$('catalogSubtitle').textContent='Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.';toast(e.message);}
+}
+function renderApps(){
+ let list=apps.filter(a=>(activeCategory==='Toutes'||a.category===activeCategory)&&(`${a.name} ${a.dev} ${a.category}`).toLowerCase().includes(searchTerm));
+ if($('favoritesNav').classList.contains('active'))list=list.filter(a=>favorites.includes(String(a.id)));
+ $('appGrid').innerHTML=list.map(a=>`<article class="app-card"><div class="card-top"><div class="app-icon icon-blue">${a.icon_url?`<img src="${escapeHTML(a.icon_url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:17px">`:escapeHTML(a.name.slice(0,2).toUpperCase())}</div><div style="min-width:0"><div class="app-title">${escapeHTML(a.name)}</div><div class="app-dev">${escapeHTML(a.dev)}</div></div></div><p class="app-desc">${escapeHTML(a.description)}</p><div class="card-bottom"><span class="rating"><b>★</b> ${a.rating? a.rating.toFixed(1):'Nouveau'} · ${escapeHTML(a.category)}</span><button class="card-open" onclick="openDetails(${a.id})">Découvrir</button></div></article>`).join('');
+ $('emptyState').style.display=list.length?'none':'block';$('appGrid').style.display=list.length?'grid':'none';
+ $('catalogTitle').textContent=$('favoritesNav').classList.contains('active')?'Mes favoris':(searchTerm?'Résultats de recherche':'Applications publiées');
+ $('catalogSubtitle').textContent=list.length?`${list.length} application(s) disponible(s) sur APP STORE.`:'Aucune application publiée ne correspond à votre recherche.';$('clearSearch').hidden=!searchTerm;
+}
+async function openDetails(id){
+ try{currentApp=normalize(await api('/api/apps/'+id));}catch(e){toast(e.message);return;}
+ currentRating=0;const a=currentApp,liked=favorites.includes(String(id));
+ $('detailBody').innerHTML=`<div class="detail-top"><div class="detail-icon icon-blue">${a.icon_url?`<img src="${escapeHTML(a.icon_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:21px">`:escapeHTML(a.name.slice(0,2).toUpperCase())}</div><div><div class="detail-title">${escapeHTML(a.name)}</div><div class="detail-sub">${escapeHTML(a.dev)} · ${escapeHTML(a.category)}</div></div></div><div class="stats"><div class="stat"><b>★ ${a.rating?a.rating.toFixed(1):'—'}</b><span>${a.rating_count||0} avis</span></div><div class="stat"><b>${escapeHTML(a.version)}</b><span>Version</span></div><div class="stat"><b>${escapeHTML(a.size)}</b><span>Taille APK</span></div></div><h4>Description</h4><p class="detail-desc">${escapeHTML(a.description)}</p><h4>Répartition des notes</h4><div class="rating-bars">${[5,4,3,2,1].map(n=>{const c=(a.rating_distribution||{})[n]||0, total=a.rating_count||0;return `<div class="rating-row"><span>${n} ★</span><div class="rating-track"><div class="rating-fill" style="width:${total?c/total*100:0}%"></div></div><span>${c}</span></div>`}).join('')}</div>${a.images.length?`<div style="display:flex;gap:9px;overflow:auto;margin:15px 0">${a.images.map((x,i)=>`<img onclick="previewPhoto('${escapeHTML(x)}')" src="${escapeHTML(x)}" alt="Aperçu ${i+1}" style="height:150px;max-width:85%;object-fit:cover;border-radius:13px;cursor:zoom-in">`).join('')}</div>`:''}<div class="detail-actions"><button class="secondary" id="likeBtn">${liked?'♥ Aimé':'♡ J’aime'}</button><button class="secondary" id="shareBtn">↗ Partager</button></div><button class="primary" id="downloadBtn" style="display:block;text-align:center;width:100%">↓ Télécharger l’APK</button><div class="download-progress" id="downloadProgress"><b id="downloadStatus">Préparation du téléchargement…</b><div class="download-track"><div class="download-fill" id="downloadFill"></div></div><small id="downloadPercent">0 %</small></div><p class="detail-desc" style="margin-top:8px">Après le téléchargement, Android vous demandera de confirmer l’installation de l’application.</p><h4 style="margin-top:22px">Avis et commentaires</h4><p class="detail-desc">${a.comment_count||0} commentaire(s) publié(s).</p><label class="field-label">Votre note</label><div class="stars" id="ratingStars">${[1,2,3,4,5].map(n=>`<button class="star" data-star="${n}">★</button>`).join('')}</div><label class="field-label" for="commentText">Votre commentaire</label><textarea id="commentText" maxlength="2000" placeholder="Partagez votre avis…"></textarea><button class="primary" id="sendComment" style="margin-top:10px">Envoyer mon avis</button><div id="commentsList"></div>`;
+ $('detailOverlay').classList.add('show');$('likeBtn').onclick=()=>toggleFavorite(String(id));$('shareBtn').onclick=async()=>{try{if(navigator.share)await navigator.share({title:a.name,text:a.description,url:location.href});else toast('Partage non disponible sur cet appareil.')}catch(e){}};
+ updateInstallButton(a);$('downloadBtn').onclick=()=>downloadAPK(a);
+ $('ratingStars').querySelectorAll('button').forEach(b=>b.onclick=()=>{currentRating=Number(b.dataset.star);$('ratingStars').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.star)<=currentRating));});
+ $('sendComment').onclick=async()=>{const text=$('commentText').value.trim();if(!text&&!currentRating){toast('Choisissez une note ou écrivez un commentaire.');return;}try{if(currentRating){let voter=localStorage.getItem('as_voter_key');if(!voter){voter='as_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('as_voter_key',voter)}await api(`/api/apps/${id}/ratings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stars:currentRating,voter_key:voter})});}if(text){const author=(prompt('Quel nom souhaitez-vous afficher avec votre commentaire ?')||'').trim();if(author.length<2){toast('Saisissez un nom de 2 caractères minimum.');return;}await api(`/api/apps/${id}/comments`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({author,text})});}$('commentText').value='';toast('Merci ! Votre avis a été envoyé.');await openDetails(id);await loadApps();}catch(e){toast(e.message)}};
+ $('commentsList').innerHTML=(a.comments||[]).map(c=>`<div class="comment"><b>${escapeHTML(c.author)}</b><p>${escapeHTML(c.text)}</p></div>`).join('');
+}
+function previewPhoto(src){$('photoViewerImg').src=src;$('photoViewer').classList.add('show')}
+$('photoClose').onclick=()=>$('photoViewer').classList.remove('show');$('photoViewer').onclick=e=>{if(e.target.id==='photoViewer')$('photoViewer').classList.remove('show')};
+let pendingNativeInstallId=null;
+async function continueNativeInstall(id){const native=nativeInstaller();if(!native||id==null)return;try{const result=await native.installApk({downloadId:id});if(result.permissionRequired){pendingNativeInstallId=id;$('downloadStatus').textContent='Autorisez APP STORE à installer cette application, puis revenez ici.';toast('Autorisez l’installation depuis cette source dans les paramètres Android.');}else{pendingNativeInstallId=null;$('downloadStatus').textContent='Installateur Android ouvert. Suivez la confirmation affichée par le téléphone.';toast('Confirmez l’installation dans Android.');}}catch(e){toast(e.message||'Impossible d’ouvrir l’installateur Android.');}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pendingNativeInstallId!==null){const id=pendingNativeInstallId;setTimeout(()=>continueNativeInstall(id),500);}});
+async function downloadAPK(a){const btn=$('downloadBtn'),box=$('downloadProgress'),fill=$('downloadFill'),pct=$('downloadPercent'),status=$('downloadStatus');btn.disabled=true;box.classList.add('show');fill.style.width='0%';pct.textContent='0 %';status.textContent='Préparation du téléchargement…';try{const native=nativeInstaller();const fileName=(a.name||'application').replace(/[^a-z0-9_-]/gi,'_')+'.apk';if(native){const started=await native.downloadApk({url:`${API_BASE}/api/apps/${a.id}/download`,fileName});const id=started.downloadId;status.textContent='Téléchargement vers le dossier Téléchargements…';let done=false;while(!done){const state=await native.getDownloadStatus({downloadId:id});const total=Number(state.total)||0,received=Number(state.downloaded)||0;const n=total>0?Math.min(100,Math.round(received/total*100)):0;fill.style.width=n+'%';pct.textContent=n+' %';status.textContent=total>0?`Téléchargement : ${(received/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} Mo`:'Téléchargement en cours…';if(state.status==='failed')throw new Error('Le téléchargement a échoué (code '+state.reason+').');if(state.status==='completed'){done=true;break;}await new Promise(r=>setTimeout(r,650));}fill.style.width='100%';pct.textContent='100 %';status.textContent='Téléchargement terminé. Android va proposer l’installation ou la mise à jour…';await continueNativeInstall(id);setTimeout(()=>{updateInstallButton(a);loadApps();},1800);return;}
+const response=await fetch(`${API_BASE}/api/apps/${a.id}/download`);if(!response.ok)throw new Error('Téléchargement impossible.');const total=Number(response.headers.get('Content-Length'))||0;let received=0;const reader=response.body.getReader(),chunks=[];while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;if(total){const n=Math.min(100,Math.round(received/total*100));fill.style.width=n+'%';pct.textContent=n+' %';status.textContent=`Téléchargement : ${(received/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} Mo`;}}const blob=new Blob(chunks,{type:'application/vnd.android.package-archive'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=fileName;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);fill.style.width='100%';pct.textContent='100 %';status.textContent='Téléchargement terminé. Ouvrez le fichier APK depuis Téléchargements pour lancer l’installation Android.';toast('APK téléchargé. Ouvrez-le depuis Téléchargements pour installer.');setTimeout(loadApps,1200);}catch(e){status.textContent=e.message||'Une erreur est survenue.';toast(status.textContent);}finally{btn.disabled=false;}}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('as_favorites',JSON.stringify(favorites));if(currentApp&&String(currentApp.id)===id)$('likeBtn').textContent=favorites.includes(id)?'♥ Aimé':'♡ J’aime';renderApps();toast(favorites.includes(id)?'Ajouté aux favoris':'Retiré des favoris');}
+$('search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();$('favoritesNav').classList.remove('active');clearTimeout(window.searchTimer);window.searchTimer=setTimeout(loadApps,250)});
+$('categories').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;$('categories').querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));$('favoritesNav').classList.remove('active');loadApps()});
+$('clearSearch').onclick=()=>{$('search').value='';searchTerm='';loadApps()};$('favoritesNav').onclick=()=>{$('favoritesNav').classList.add('active');document.querySelectorAll('.nav-item').forEach(x=>{if(x!==$('favoritesNav'))x.classList.remove('active')});renderApps();$('catalogue').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{if(b.id!=='favoritesNav'){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===b));$('favoritesNav').classList.remove('active')}}));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=() => $(b.dataset.close).classList.remove('show'));
+['detailOverlay','profileOverlay','tutorialOverlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id&&id!=='tutorialOverlay')$(id).classList.remove('show')}));$('profileBtn').onclick=()=>$('profileOverlay').classList.add('show');$('showTutorialFromProfile').onclick=()=>{$('profileOverlay').classList.remove('show');startTutorial()};$('replayTutorial').onclick=startTutorial;
+const tutorial=[
+ {step:'Bienvenue • 1/4',title:'Bienvenue sur APP STORE',text:'Découvrez les applications réellement publiées par leurs développeurs.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'},
+ {step:'Découvrir • 2/4',title:'Explorez les applications',text:'Parcourez les catégories ou utilisez la recherche pour trouver rapidement une application.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>'},
+ {step:'Télécharger • 3/4',title:'Choisissez et installez',text:'Ouvrez une fiche, consultez sa description et ses images, puis téléchargez son APK.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>'},
+ {step:'Participer • 4/4',title:'Donnez votre avis',text:'Attribuez une note jusqu’à 5 étoiles et partagez vos commentaires.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>'}
+];let tutIndex=0;function updateTutorial(){const s=tutorial[tutIndex];$('tutStep').textContent=s.step;$('tutTitle').textContent=s.title;$('tutText').textContent=s.text;$('tutVisual').innerHTML=s.icon;$('tutDots').innerHTML=tutorial.map((_,i)=>`<span class="dot ${i===tutIndex?'active':''}"></span>`).join('');$('tutNext').textContent=tutIndex===tutorial.length-1?'Commencer':'Suivant';$('tutSkip').style.display=tutIndex===tutorial.length-1?'none':'block';}
+function startTutorial(){tutIndex=0;updateTutorial();$('tutorialOverlay').classList.add('show')}function finishTutorial(){$('tutorialOverlay').classList.remove('show');localStorage.setItem('as_tutorial_seen','1')}$('tutNext').onclick=()=>{if(tutIndex<tutorial.length-1){tutIndex++;updateTutorial()}else finishTutorial()};$('tutSkip').onclick=finishTutorial;
+$('settingsBtn').onclick=()=>{$('profileOverlay').classList.remove('show');$('settingsOverlay').classList.add('show')};
+const translations={
+'APP STORE':'APP STORE','DÉCOUVREZ • INSTALLEZ':'DISCOVER • INSTALL','Rechercher une application…':'Search for an app…','Votre espace numérique':'Your digital space','Les bonnes applications,':'Great apps,','au même endroit.':'all in one place.','Découvrez des applications utiles, explorez leurs fonctionnalités et trouvez celles qui vous correspondent.':'Discover useful apps, explore their features and find the ones that suit you.','Explorer les applications':'Explore apps','Découvrir APP STORE':'Discover APP STORE','Explorer par catégorie':'Explore by category','Trouvez rapidement ce dont vous avez besoin.':'Quickly find what you need.','Tout':'All','Productivité':'Productivity','Éducation':'Education','Jeux':'Games','Musique':'Music','Outils':'Tools','Communication':'Communication','Autre':'Other','Applications à découvrir':'Apps to discover','Une sélection de démonstration pour présenter APP STORE.':'A demo selection to introduce APP STORE.','Effacer':'Clear','Aucune application trouvée':'No apps found','Essayez un autre nom ou une autre catégorie.':'Try another name or category.','Accueil':'Home','Explorer':'Explore','Favoris':'Favorites','Détails de l’application':'App details','Espace utilisateur':'User area','Vous pouvez parcourir et télécharger les applications sans compte. Pour publier un commentaire ou une note, indiquez simplement le nom à afficher. Les avis sont envoyés au serveur APP STORE.':'You can browse and download apps without an account. To post a review or rating, simply enter the display name. Reviews are sent to the APP STORE server.','⚙ Paramètres et règles':'⚙ Settings and rules','Revoir le tutoriel':'Replay tutorial','Paramètres et règles':'Settings and rules','• Téléchargez les applications à partir de leurs fiches officielles.':'• Download apps from their official app pages.','• Vérifiez le nom du développeur, la version et les autorisations demandées.':'• Check the developer name, version and requested permissions.','• Les APK doivent être installés avec l’autorisation du système Android.':'• APK files must be installed with Android system permission.','• Respectez les droits d’auteur et la vie privée.':'• Respect copyrights and privacy.','• Les notes et commentaires doivent rester respectueux.':'• Ratings and comments must remain respectful.','• APP STORE ne peut garantir la sécurité de chaque application publiée.':'• APP STORE cannot guarantee the safety of every published app.','Description':'Description','Répartition des notes':'Rating breakdown','Avis et commentaires':'Ratings and comments','Votre note':'Your rating','Votre commentaire':'Your comment','Envoyer mon avis':'Submit my review','Télécharger l’APK':'Download APK','↓ Télécharger l’APK':'↓ Download APK','Après le téléchargement, Android vous demandera de confirmer l’installation de l’application.':'After downloading, Android will ask you to confirm the app installation.','Partagez votre avis…':'Share your review…','Choisissez une note ou écrivez un commentaire.':'Choose a rating or write a comment.','Commencer':'Get started','Suivant':'Next','Passer':'Skip','Bienvenue sur APP STORE':'Welcome to APP STORE','Découvrez les applications réellement publiées par leurs développeurs.':'Discover apps actually published by their developers.','Explorez les applications':'Explore apps','Parcourez les catégories ou utilisez la recherche pour trouver rapidement une application.':'Browse categories or use search to quickly find an app.','Choisissez et installez':'Choose and install','Ouvrez une fiche, consultez sa description et ses images, puis téléchargez son APK.':'Open an app page, check its description and images, then download its APK.','Donnez votre avis':'Share your review','Attribuez une note jusqu’à 5 étoiles et partagez vos commentaires.':'Give up to 5 stars and share your comments.','Téléchargement en cours…':'Downloading…','Préparation du téléchargement…':'Preparing download…','Développeur':'Developer','Taille APK':'APK size','Version':'Version','avis':'reviews','Aimé':'Liked','J’aime':'Like','Partager':'Share','Nouveau':'New','Mes favoris':'My favorites','Résultats de recherche':'Search results','application(s) disponible(s) sur APP STORE.':'app(s) available on APP STORE.','Aucune application publiée ne correspond à votre recherche.':'No published app matches your search.','Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.':'Cannot reach the server. Check your connection and try again.','Merci ! Votre avis a été envoyé.':'Thank you! Your review was submitted.','Ajouté aux favoris':'Added to favorites','Retiré des favoris':'Removed from favorites','Partage non disponible sur cet appareil.':'Sharing is not available on this device.','Téléchargement terminé. Ouverture de l’installation Android…':'Download complete. Opening Android installer…'
+};
+const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([fr,en])=>[en,fr]));const originalTextNodes=new WeakMap();const originalAttrs=new WeakMap();let currentLanguage=localStorage.getItem('as_language')||'fr';
+function applyLanguage(lang){currentLanguage=lang;localStorage.setItem('as_language',lang);document.documentElement.lang=lang;$('languageSelect').value=lang;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const original=originalTextNodes.get(node).trim();const translated=lang==='en'?(translations[original]||original):(reverseTranslations[original]||original);if(node.nodeValue.trim()!==translated){const lead=node.nodeValue.match(/^\s*/)?.[0]||'';const tail=node.nodeValue.match(/\s*$/)?.[0]||'';node.nodeValue=lead+translated+tail;}}document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{if(!originalAttrs.has(el))originalAttrs.set(el,{placeholder:el.getAttribute('placeholder'),aria:el.getAttribute('aria-label'),title:el.getAttribute('title')});const a=originalAttrs.get(el);for(const [key,value] of [['placeholder',a.placeholder],['aria-label',a.aria],['title',a.title]])if(value!==null)el.setAttribute(key,lang==='en'?(translations[value]||value):(reverseTranslations[value]||value));});}
+$('languageSelect').onchange=e=>applyLanguage(e.target.value);const languageObserver=new MutationObserver(()=>{if(currentLanguage==='en')applyLanguage('en')});languageObserver.observe(document.body,{childList:true,subtree:true});applyLanguage(currentLanguage);
+function closeTopLayer(){for(const id of ['photoViewer','settingsOverlay','detailOverlay','profileOverlay','tutorialOverlay']){const el=$(id);if(el&&el.classList.contains('show')){el.classList.remove('show');return true}}return false}history.pushState({asLayer:true},'','#app');window.addEventListener('popstate',()=>{if(closeTopLayer())history.pushState({asLayer:true},'','#app')});document.addEventListener('contextmenu',e=>{if(!e.target.matches('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.matches('input,textarea'))e.preventDefault()});
+loadApps();if(!localStorage.getItem('as_tutorial_seen'))setTimeout(startTutorial,450);
 </script>
 </body>
 </html>
