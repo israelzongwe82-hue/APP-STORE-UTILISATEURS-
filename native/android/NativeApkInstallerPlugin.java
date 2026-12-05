@@ -1,4 +1,4 @@
-package com.israelzongwe.appstore;
+package com.israelzongwe.appstoreadmins;
 
 import android.app.DownloadManager;
 import android.content.Context;
@@ -33,7 +33,7 @@ public class NativeApkInstallerPlugin extends Plugin {
             DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
             request.setTitle(fileName);
-            request.setDescription("Téléchargement depuis APP STORE");
+            request.setDescription("Téléchargement depuis APP STORE Administrateurs");
             request.setMimeType("application/vnd.android.package-archive");
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             request.setAllowedOverMetered(true);
@@ -72,30 +72,6 @@ public class NativeApkInstallerPlugin extends Plugin {
         } catch (Exception e) {
             call.reject("Erreur de lecture du téléchargement : " + e.getMessage());
         } finally { cursor.close(); }
-    }
-
-
-    @PluginMethod
-    public void getInstalledAppInfo(PluginCall call) {
-        String packageName = call.getString("packageName");
-        if (packageName == null || packageName.trim().isEmpty()) { call.reject("Nom de package manquant."); return; }
-        try {
-            android.content.pm.PackageInfo info;
-            if (android.os.Build.VERSION.SDK_INT >= 33) {
-                info = getContext().getPackageManager().getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0));
-            } else {
-                info = getContext().getPackageManager().getPackageInfo(packageName, 0);
-            }
-            long versionCode = android.os.Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
-            JSObject result = new JSObject();
-            result.put("installed", true);
-            result.put("packageName", packageName);
-            result.put("versionCode", versionCode);
-            result.put("versionName", info.versionName == null ? "" : info.versionName);
-            call.resolve(result);
-        } catch (PackageManager.NameNotFoundException e) {
-            JSObject result = new JSObject(); result.put("installed", false); result.put("packageName", packageName); call.resolve(result);
-        } catch (Exception e) { call.reject("Impossible de vérifier l’application installée : " + e.getMessage()); }
     }
 
     @PluginMethod
