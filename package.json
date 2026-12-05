@@ -1,8 +1,8 @@
 {
-  "name": "app-store-android",
+  "name": "app-store-administrateurs-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Application Android APP STORE",
+  "description": "Application Android APP STORE Administrateurs",
   "scripts": {
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android"

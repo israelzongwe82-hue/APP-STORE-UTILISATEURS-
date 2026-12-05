@@ -1,0 +1,38 @@
+APP STORE ADMINISTRATEURS — PROJET ANDROID
+
+Ce ZIP contient le projet prêt à être envoyé dans un dépôt GitHub vide.
+
+CONTENU
+- www/index.html : interface APP STORE ADMINS (inscription, connexion, tableau de bord, publication et gestion).
+- www/icon.png et www/splash.png : mêmes images que l'application APP STORE Utilisateurs.
+- capacitor.config.json : identité Android séparée : com.israelzongwe.appstoreadmins.
+- native/android/NativeApkInstallerPlugin.java : module Android de téléchargement/ouverture de l'installateur.
+- patch_android.py : intégration du module natif et ajout XML validé de la permission.
+- .github/workflows/android.yml : compilation automatique et manuelle de l'APK.
+
+INSTALLATION GITHUB
+1. Crée un dépôt GitHub vide, par exemple APP-STORE-ADMINISTRATEURS.
+2. Décompresse ce ZIP et envoie DIRECTEMENT tout son contenu à la racine du dépôt. Ne téléverse pas le dossier parent comme un sous-dossier.
+3. Vérifie que .github/workflows/android.yml est bien à la racine sous .github/workflows.
+4. Valide les fichiers avec Commit changes.
+5. Ouvre Actions puis lance « Build APP STORE Administrateurs Android » si la compilation ne démarre pas automatiquement.
+6. Quand la compilation réussit, télécharge l'artefact « APP-STORE-Administrateurs-Android-APK ».
+
+IMPORTANT
+- L'application utilise le serveur commun : https://app-store-server-bpj3.onrender.com
+- Le serveur doit être en ligne et ses routes administrateur doivent être disponibles.
+- Android demandera toujours à l'utilisateur de confirmer l'installation d'un APK.
+- La compilation n'a pas été exécutée sur GitHub depuis ce ZIP ; le résultat sera confirmé par Actions.
+
+
+MODIFICATIONS DE CETTE VERSION
+- Connexion avec un compte administrateur déjà créé : formulaire « Se connecter ».
+- Création de compte conservée ; après connexion ou inscription réussie, l'écran d'authentification est masqué et le tableau de bord s'affiche directement.
+- Correction de l'attribut HTML hidden pour que les écrans masqués ne restent pas visibles à cause des règles CSS.
+- Suppression du bouton « Quitter » dans la barre supérieure.
+- Action de modification des applications rendue explicite : bouton « Mettre à jour l'application ».
+- Dans le formulaire de modification, le nouvel APK est facultatif : si aucun APK n'est sélectionné, l'ancien fichier reste conservé ; si un nouvel APK est sélectionné, il remplace l'ancien fichier sur le serveur.
+- Les modifications sont envoyées à la route existante PUT /api/admin/apps/{id}. Le compte et les applications restent gérés par le même serveur.
+
+NOTE
+Le fichier app-debug.apk éventuellement présent dans une ancienne archive n'est pas inclus dans cette archive source mise à jour : reconstruisez l'APK avec GitHub Actions pour obtenir la nouvelle interface.
